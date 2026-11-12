@@ -1,4 +1,4 @@
-// Single post view — TOC, prose, sidenotes, code, related
+// Single post view: TOC, prose, sidenotes, code, related
 const PostScreen = () => {
   return (
     <div>
@@ -103,8 +103,8 @@ const PostScreen = () => {
 
             <h2 id="s1">The setup</h2>
             <p>
-              The thing we call "interpretability" — the work of cracking open a
-              trained network and asking it what it is doing — has, over the
+              The thing we call "interpretability", the work of cracking open a
+              trained network and asking it what it is doing, has, over the
               last decade, slowly absorbed the conventions of the experimental
               sciences. We have benchmarks. We have leaderboards. We have{" "}
               <a href="#">canonical probing tasks</a>.
@@ -118,15 +118,15 @@ const PostScreen = () => {
 
             <blockquote>
               An attention head is not a unit of cognition. It is a unit of{" "}
-              <em>convenience</em> — a place where weights happen to be
+              <em>convenience</em>, a place where weights happen to be
               addressable.
             </blockquote>
 
             <h2 id="s2">What we measure</h2>
             <p>
               Consider the standard interpretability paper of 2024–2025. It
-              selects a model. It selects a behavior — induction, indirect
-              object identification, modular addition. It locates a "circuit" —
+              selects a model. It selects a behavior: induction, indirect
+              object identification, modular addition. It locates a "circuit":
               a small subgraph of attention heads and MLP neurons whose ablation
               degrades the behavior. It reports a clean story about flow.
             </p>
@@ -137,7 +137,7 @@ const PostScreen = () => {
                 label="figure 1 · attention pattern, layer 14, head 7"
               />
               <figcaption>
-                Fig. 1 — Attention from "Mary" to "John" across 12 layers. The
+                Fig. 1: Attention from "Mary" to "John" across 12 layers. The
                 story is tidy until layer 9.
               </figcaption>
             </figure>
@@ -187,7 +187,7 @@ const PostScreen = () => {
               classifier on intermediate activations and call its accuracy "the
               model's representation of X." But a probe trained on enough data
               can find <em>almost any</em> structure that happens to be linearly
-              decodable — which is most structure, in a 4096-dimensional space.
+              decodable, which is most structure, in a 4096-dimensional space.
             </p>
 
             <h2 id="s3">A working alternative</h2>

@@ -8,7 +8,7 @@ title: Projects
   <h1 class="h-display" style="font-size: 38px; margin: 0 0 32px">Projects</h1>
 
   {% assign sorted_projects = site.projects | sort: "order" %}
-  <div class="projects-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+  <div>
     {% for project in sorted_projects %}
     {% include project-card.html project=project %}
     {% endfor %}

@@ -1,4 +1,4 @@
-// Essays index — filterable + searchable
+// Essays index: filterable + searchable
 const EssaysScreen = () => {
   const all = [
     {

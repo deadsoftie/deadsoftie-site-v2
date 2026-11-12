@@ -1,4 +1,4 @@
-/* Valley Chief — game landing page. */
+/* Valley Chief: game landing page. */
 
 .valley-hero {
   padding: 80px 0 0;
@@ -45,7 +45,7 @@
 /* Divider between hero and about */
 .valley-section-rule {
   border: 0;
-  border-top: 2px solid var(--rule-soft);
+  border-top: 1px solid var(--rule);
   margin: 0;
 }
 
@@ -92,7 +92,7 @@
   }
 }
 
-/* Steam CTA button — kept in Steam's own brand color; a Modernist
+/* Steam CTA button: kept in Steam's own brand color; a Modernist
    monochrome red button here would misrepresent the storefront link. */
 .btn-steam {
   background: #1b2838;

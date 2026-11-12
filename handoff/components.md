@@ -395,7 +395,7 @@ Used for the 3-up "Featured" grid on the home page.
     <li>
       <span class="now-key">building</span
       ><span class="now-val"
-        ><code>tinyrouter</code> — a 24M-param classifier…</span
+        ><code>tinyrouter</code>: a 24M-param classifier…</span
       >
     </li>
     <li>
@@ -517,7 +517,7 @@ Used for the 3-up "Featured" grid on the home page.
   border-color: var(--accent);
 }
 
-/* Token colors — wire to your highlighter (Rouge, Prism, Shiki) */
+/* Token colors: wire to your highlighter (Rouge, Prism, Shiki) */
 .tok-kw {
   color: oklch(0.78 0.13 30);
 }

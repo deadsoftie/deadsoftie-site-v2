@@ -13,7 +13,7 @@ or copy the values into your tool of choice.
 | `--bg-elev` | `oklch(0.24 0.006 250)` | Cards, "now" sidebar, search input |
 | `--bg-deep` | `oklch(0.16 0.005 250)` | Code blocks, hero gradient floor   |
 
-The base background is a warm-cool slate — never pure black. Stay above L=0.16
+The base background is a warm-cool slate, never pure black. Stay above L=0.16
 to keep visual texture.
 
 ### Text
@@ -43,7 +43,7 @@ All tokens here pass WCAG AA against `--bg`.
 | `--accent-2`      | `oklch(0.62 0.20 25)`         | Counterpoint: pinned, abandoned, "s" |
 | `--accent-2-glow` | `oklch(0.62 0.20 25 / 0.18)`  | Pinned-row gradient                  |
 
-Blue carries 80% of accent work. Red shows up rhythmically — the right-half "s"
+Blue carries 80% of accent work. Red shows up rhythmically: the right-half "s"
 in the brand mark, the "★ pinned" tag on the essays index, abandoned book
 status, and the right half of the hero animation.
 
@@ -84,7 +84,7 @@ status, and the right half of the hero animation.
 - Headlines and post titles always serif. Italic + accent color for emphasis.
 - Numerals in section labels (`I.`, `II.`, `003`) are serif italic in `--accent`.
 - All metadata (dates, tags, word counts, file paths) is mono in `--muted`.
-- Eyebrows are uppercase mono with a 14px hairline rule before them — that
+- Eyebrows are uppercase mono with a 14px hairline rule before them; that
   rule is a `linear-gradient(90deg, var(--accent), var(--accent-2))` to seed
   the dual-accent system on every page.
 
@@ -104,9 +104,9 @@ status, and the right half of the hero animation.
 
 ## Radii
 
-- `3px` — tags, chips, kbd hints
-- `4px` — buttons, search input, code-block bar items
-- `6px` — cards, hero canvas, codeblocks, "now" sidebar
+- `3px`: tags, chips, kbd hints
+- `4px`: buttons, search input, code-block bar items
+- `6px`: cards, hero canvas, codeblocks, "now" sidebar
 
 ## Borders
 
@@ -127,10 +127,10 @@ single elevated `--bg-elev` band where you need separation.
 
 A few signature animations:
 
-- **Status dot pulse** — 2s ease-in-out, opacity 1↔0.4
-- **Hero particle decay** — see `reference/components/hero.jsx`. The word
+- **Status dot pulse**: 2s ease-in-out, opacity 1↔0.4
+- **Hero particle decay**: see `reference/components/hero.jsx`. The word
   "deadsoftie" is rasterized to a 4px-grid sample, particles spring back to
   origin, mouse repels within 80px. Left half blue, right half red.
-- **Caret blink** — 1s steps(2), for typewriter accents
+- **Caret blink**: 1s steps(2), for typewriter accents
 
 Keep motion under 250ms unless it's the hero canvas. No bouncy easings.

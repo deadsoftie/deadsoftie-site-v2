@@ -80,7 +80,7 @@ small Liquid filter or post-process the rendered HTML. Easiest path:
 - In `essay.html` layout, after rendering content, move each `<li id="fn:N">`
   into a sidenote slot in the right rail with JS, OR
 - Use a kramdown extension / a Jekyll plugin that emits inline sidenotes
-  directly. `jekyll-tufte-sidenotes` exists in the wild — vet before use.
+  directly. `jekyll-tufte-sidenotes` exists in the wild; vet before use.
 
 ## Reading time
 
@@ -188,7 +188,7 @@ A 6-line copy-button JS:
 
 ## Hero animation
 
-Optional — `reference/components/hero.jsx` is React but the algorithm is
+Optional: `reference/components/hero.jsx` is React but the algorithm is
 ~80 lines of vanilla JS. Translate it directly:
 
 1. Rasterize "deadsoftie" into an offscreen canvas, sample to ~4px-grid points

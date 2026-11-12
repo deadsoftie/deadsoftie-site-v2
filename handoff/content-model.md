@@ -35,7 +35,7 @@ updated: 2026-04-25
 stage: seedling # one of: seedling | budding | evergreen
 tags: [interpretability, ml]
 summary: "Most interpretability claims live or die on a threshold parameter."
-links: # outbound notes/essays — used to compute backlinks
+links: # outbound notes/essays, used to compute backlinks
   - /essays/erosion-of-interpretability
   - /notes/linear-decodability
 ---
@@ -85,7 +85,7 @@ building, reading, location, last_updated), or a tiny YAML data file at
 # _data/now.yml
 last_updated: 2026-04-26
 writing: "An essay on what interpretability papers are actually claiming."
-building: "tinyrouter — a 24M-param classifier that beats GPT-4 on routing."
+building: "tinyrouter: a 24M-param classifier that beats GPT-4 on routing."
 reading: "Stiegler, Technics and Time, 1. Slowly."
 location: "Lisbon, until June. Then Berlin."
 ```

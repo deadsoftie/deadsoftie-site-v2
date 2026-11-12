@@ -17,22 +17,26 @@
 
   h2 {
     font-family: var(--serif);
-    font-weight: 800;
-    font-size: 26px;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    font-size: 25px;
     margin: 2.2em 0 0.6em;
   }
 
   h3 {
     font-family: var(--serif);
-    font-weight: 600;
-    font-size: 20px;
+    font-weight: 700;
+    font-size: 19px;
     margin: 1.6em 0 0.4em;
   }
 
   a {
     color: var(--accent);
     border-bottom: 1px solid var(--accent);
+
+    &:visited {
+      color: var(--purple);
+      border-bottom-color: var(--purple);
+    }
 
     &:hover {
       background: var(--accent-glow);
@@ -115,9 +119,12 @@
 
   thead th {
     background: var(--bg-elev);
-    font-family: var(--serif);
-    font-weight: 700;
-    border-bottom: 2px solid var(--rule);
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--rule);
   }
 
   tbody tr:nth-child(even) {
@@ -131,16 +138,16 @@
 
   hr {
     border: 0;
-    border-top: 2px solid var(--rule-soft);
+    border-top: 1px solid var(--rule);
     margin: 2em 0;
   }
 
-  /* Kramdown footnotes — rendered plain at the end of the essay now that
+  /* Kramdown footnotes: rendered plain at the end of the essay now that
      the sidenote rail is gone. */
   .footnotes {
     margin-top: 3em;
     padding-top: 1.5em;
-    border-top: 2px solid var(--rule-soft);
+    border-top: 1px solid var(--rule);
     font-size: 14px;
     color: var(--fg-dim);
 
@@ -165,18 +172,18 @@ pre.highlight {
   .kp,
   .kr,
   .kt {
-    color: oklch(0.55 0.16 30);
+    color: var(--accent-2);
   }
   .nf,
   .nx {
-    color: oklch(0.5 0.14 82);
+    color: var(--accent);
   }
   .s,
   .s1,
   .s2,
   .sb,
   .se {
-    color: oklch(0.5 0.12 150);
+    color: var(--green);
   }
   .c,
   .c1,
@@ -186,7 +193,7 @@ pre.highlight {
   .m,
   .mi,
   .mf {
-    color: oklch(0.5 0.13 250);
+    color: var(--blue);
   }
   .o {
     color: var(--fg-dim);

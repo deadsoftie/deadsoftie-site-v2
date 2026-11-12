@@ -1,4 +1,4 @@
-// Shared chrome — top nav, footer, helpers
+// Shared chrome: top nav, footer, helpers
 const Chrome = ({ active = "home" }) => {
   const items = [
     { id: "home", label: "Home", href: "#home" },

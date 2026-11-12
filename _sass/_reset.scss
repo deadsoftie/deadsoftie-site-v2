@@ -15,8 +15,8 @@ body {
 }
 
 body {
-  font-family: var(--sans);
-  font-size: 15px;
+  font-family: var(--serif);
+  font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -53,25 +53,20 @@ button {
   padding-right: 24px;
 }
 
-hr.hr-dashed {
-  border: 0;
-  border-top: 2px solid var(--rule-soft);
-  margin: 24px 0;
-}
-
+hr.hr-dashed,
 hr.hr {
-  height: 2px;
+  height: auto;
   border: 0;
+  border-top: 1px solid var(--rule);
+  background: none;
   margin: 24px 0;
-  background: var(--rule-soft);
 }
 
 /* Typography helpers */
 .h-display {
   font-family: var(--serif);
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  line-height: 1.08;
+  font-weight: 400;
+  line-height: 1.15;
 }
 
 .h-serif {

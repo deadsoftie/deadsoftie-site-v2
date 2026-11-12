@@ -1,4 +1,4 @@
-// Notes / garden — short-form, growth-stage tagged, with backlinks graph
+// Notes / garden: short-form, growth-stage tagged, with backlinks graph
 const NotesScreen = () => {
   const notes = [
     {

@@ -1,4 +1,4 @@
-/* deadsoftie — design tokens
+/* deadsoftie: design tokens
  * Drop-in CSS custom properties. Import once at the document root.
  * Switch palette: blue + red, on a warm-cool slate. */
 
@@ -18,7 +18,7 @@
   --rule: oklch(0.36 0.01 250);
   --rule-soft: oklch(0.3 0.008 250);
 
-  /* accents — Switch palette */
+  /* accents: Switch palette */
   --accent: oklch(0.66 0.18 252);
   --accent-dim: oklch(0.5 0.14 252);
   --accent-glow: oklch(0.66 0.18 252 / 0.18);

@@ -1,4 +1,4 @@
-// Home page — bio + now + featured essays
+// Home page: bio + now + featured essays
 const HomeScreen = () => {
   const featured = [
     {
@@ -99,7 +99,7 @@ const HomeScreen = () => {
                 lineHeight: 1.6,
               }}
             >
-              I'm <span style={{ color: "var(--fg)" }}>Sam Halder</span> — a
+              I'm <span style={{ color: "var(--fg)" }}>Sam Halder</span>, a
               researcher and engineer working on interpretability, retrieval,
               and the soft edges of human–model collaboration. This is where I
               keep my notebook in public. Half-formed essays, working code,
@@ -197,7 +197,7 @@ const HomeScreen = () => {
                   <span className="mono" style={{ color: "var(--accent)" }}>
                     tinyrouter
                   </span>{" "}
-                  — a 24M-param classifier that beats GPT-4 on my own routing
+                  : a 24M-param classifier that beats GPT-4 on my own routing
                   benchmarks.
                 </div>
               </li>

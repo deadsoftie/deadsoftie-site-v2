@@ -1,7 +1,7 @@
-# deadsoftie — design handoff
+# deadsoftie: design handoff
 
 A complete design specification for the deadsoftie blog redesign.
-Build it yourself in any framework — Jekyll, Astro, Eleventy, Next, whatever.
+Build it yourself in any framework: Jekyll, Astro, Eleventy, Next, whatever.
 Nothing here depends on the React prototype.
 
 ## What's in this bundle
@@ -38,7 +38,7 @@ handoff/
 4. Use `components.md` to build `_includes/` partials (post-row, feat-card, tag, chrome, footer).
 5. Front-matter shape lives in `content-model.md`.
 
-## The Switch color scheme — finalized values
+## The Switch color scheme: finalized values
 
 | Token              | OKLCH                   | Approx hex |
 | ------------------ | ----------------------- | ---------- |
@@ -59,10 +59,10 @@ Red is secondary (pinned essays, abandoned book status, brand "s", warnings).
 
 ## Typography
 
-- **Newsreader** — display + serif headlines + post titles
-- **Inter Tight** — body, UI, navigation (500/600 weights)
-- **JetBrains Mono** — dates, metadata, code, kbd hints
+- **Newsreader**: display + serif headlines + post titles
+- **Inter Tight**: body, UI, navigation (500/600 weights)
+- **JetBrains Mono**: dates, metadata, code, kbd hints
 
 ## License
 
-Yours. The prototype was built for you — strip what you need.
+Yours. The prototype was built for you; strip what you need.

@@ -3,59 +3,52 @@ layout: default
 title: deadsoftie
 ---
 
-<div class="container" style="padding-top: 56px; padding-bottom: 80px">
-  <div class="eyebrow" style="margin-bottom: 16px">
-    research log · est. 2019
-  </div>
+<div class="container" style="padding-top: 44px; padding-bottom: 80px">
 
-  <h1 class="h-display" style="font-size: 52px; margin: 0 0 20px; max-width: 14ch">
-    Notes on research and other projects.
-  </h1>
-
-  <p style="font-size: 19px; line-height: 1.5; max-width: 52ch; margin: 0 0 32px; color: var(--fg-dim)">
-    I'm Rahul Nair: researching neural rendering and building custom game engines.
+  <h1 class="h-display" style="font-size: 25px; margin: 0 0 4px">Rahul Nair</h1>
+  <p style="font-size: 14.5px; color: var(--fg-dim); margin: 0 0 16px; max-width: 56ch">
+    grad student, DigiPen Institute of Technology <em style="color: var(--fg)">(neural rendering, light transport &amp; materials)</em>
+  </p>
+  <p style="font-size: 15px; line-height: 1.6; max-width: 58ch; margin: 0 0 14px; color: var(--fg-dim)">
+    I research light transport and materials for neural rendering, and build a custom C++ engine
+    on the side. This site is a public notebook: essays, devlogs, and whatever I'm reading,
+    roughly in the order they happen.
   </p>
 
-  <div style="display: flex; gap: 12px; margin-bottom: 56px; flex-wrap: wrap">
+  <p class="mono" style="font-size: 11px; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 40px">
+    research log · est. 2019 ·
+    <a href="{{ '/feed.xml' | relative_url }}" style="color: var(--muted)">rss</a> ·
+    <a href="https://github.com/deadsoftie" target="_blank" rel="noopener" style="color: var(--muted)">github</a> ·
+    <span style="color: var(--muted)">rahulnair1229 (at) gmail (dot) com</span>
     {% assign latest_essay = site.essays | sort: "date" | last %}
-    {% if latest_essay %}
-    <a href="{{ latest_essay.url | relative_url }}" class="btn btn-accent">Read latest essay →</a>
-    {% endif %}
-    <a href="{{ '/feed.xml' | relative_url }}" class="btn">Subscribe via RSS</a>
+    {% if latest_essay %} · <a href="{{ latest_essay.url | relative_url }}" style="color: var(--accent)">latest essay →</a>{% endif %}
+  </p>
+
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin-bottom: 4px">
+    <div class="eyebrow">Essays</div>
+    <a href="{{ '/essays' | relative_url }}" class="mono" style="font-size: 11.5px; color: var(--muted)">all {{ site.essays.size }} →</a>
   </div>
-
-  <hr class="hr" style="margin: 0 0 40px">
-
-  <div class="eyebrow" style="margin-bottom: 8px">Recent</div>
   <div>
     {% assign recent = site.essays | sort: "date" | reverse %}
     {% for essay in recent limit: 10 %}{% include post-row.html post=essay %}{% endfor %}
   </div>
 
-  {% if site.essays.size > 10 %}
-  <div style="padding: 16px 0; text-align: center">
-    <a href="{{ '/essays' | relative_url }}" style="font-size: 13px; color: var(--muted)">all {{ site.essays.size }} essays →</a>
+  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin-bottom: 4px; margin-top: 40px">
+    <div class="eyebrow">Projects</div>
+    <a href="{{ '/projects' | relative_url }}" class="mono" style="font-size: 11.5px; color: var(--muted)">all {{ site.projects.size }} →</a>
   </div>
-  {% endif %}
-
-  <hr class="hr" style="margin: 40px 0">
-
-  <div class="eyebrow" style="margin-bottom: 8px">Projects</div>
-  <div class="projects-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+  <div>
     {% assign featured_projects = site.projects | sort: "order" %}
     {% for project in featured_projects limit: 4 %}
     {% include project-card.html project=project %}
     {% endfor %}
   </div>
 
-  <div style="padding: 16px 0; text-align: center">
-    <a href="{{ '/projects' | relative_url }}" style="font-size: 13px; color: var(--muted)">all {{ site.projects.size }} projects →</a>
-  </div>
-
   {% if site.data.now %}
-  <p style="margin-top: 56px; font-size: 13px; color: var(--muted)">
-    Currently reading {{ site.data.now.reading | first | remove: "." }} · {{ site.data.now.location | split: "." | first }}
-    · <a href="{{ '/now' | relative_url }}" style="color: var(--accent)">/now →</a>
+  <p class="mono" style="margin-top: 40px; font-size: 11px; color: var(--muted)">
+    <span style="color: var(--green)">●</span>
+    now reading {{ site.data.now.reading | first | remove: "." }} · {{ site.data.now.location | split: "." | first }}
+    · <a href="{{ '/now' | relative_url }}" style="color: var(--muted)">/now →</a>
   </p>
   {% endif %}
 </div>

@@ -21,7 +21,7 @@ Body text. Links, **bold**, _italic_, `inline code` all work as standard Markdow
 
 ### Subsection
 
-Add footnotes with `[^1]` syntax — kramdown renders them as a plain numbered
+Add footnotes with `[^1]` syntax: kramdown renders them as a plain numbered
 list at the end of the essay.
 
 ```python

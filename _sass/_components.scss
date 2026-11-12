@@ -2,21 +2,24 @@
 
 /* Eyebrow label */
 .eyebrow {
-  font-family: var(--sans);
+  font-family: var(--mono);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
 
-/* Tag chip */
+/* Tag chip: used as a clickable filter (essays tag bar, essay-page tag
+   links). Selecting one is "currently filtering by this", so the active
+   state reuses green rather than the link accent. */
 .tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  font-family: var(--mono);
   font-size: 11px;
-  color: var(--accent);
-  border: 1px solid var(--accent);
+  color: var(--fg-dim);
+  border: 1px solid var(--rule);
   border-radius: 0;
   padding: 3px 10px;
   text-transform: lowercase;
@@ -29,35 +32,35 @@ button.tag {
   cursor: pointer;
 
   &:hover {
-    background: var(--accent-glow);
+    border-color: var(--accent);
+    color: var(--accent);
   }
 }
 
 .tag.is-active {
-  background: var(--accent);
+  background: var(--green);
+  border-color: var(--green);
   color: var(--bg);
 }
 
-/* Pinned indicator */
+/* Pinned indicator: a plain star, not a boxed badge */
 .pin-tag {
-  font-size: 9px;
+  font-family: var(--mono);
+  font-size: 13px;
   color: var(--accent);
-  border: 1px solid var(--accent);
-  padding: 1px 6px;
-  margin-right: 10px;
+  margin-right: 8px;
   vertical-align: middle;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
-/* Button */
+/* Button: reserved for real calls to action (landing-page CTAs);
+   everyday navigation stays plain underlined links. */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: 14px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
   padding: 9px 16px;
   border: 1px solid var(--rule);
   border-radius: 0;
@@ -74,7 +77,7 @@ button.tag {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--bg);
-    font-weight: 800;
+    font-weight: 600;
 
     &:hover {
       background: var(--accent-dim);
@@ -84,57 +87,8 @@ button.tag {
   }
 }
 
-/* Content card — projects grid */
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  border: 1px solid var(--rule-soft);
-  border-radius: 0;
-  background: var(--bg-elev);
-
-  .card-image {
-    margin: -20px -20px 4px;
-    aspect-ratio: 16 / 9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: var(--bg-deep);
-    border-bottom: 1px solid var(--rule-soft);
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-  }
-
-  .card-kicker {
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .card-title {
-    font-family: var(--serif);
-    font-weight: 800;
-    font-size: 19px;
-    line-height: 1.2;
-  }
-
-  .card-body {
-    margin: 0;
-    font-size: 14px;
-    color: var(--fg-dim);
-    flex: 1;
-  }
-}
-
-/* Status dot — used by the Valley Chief dev-status badge */
+/* Status dot: "active" already resolves to green, which now carries the
+   same "currently ongoing" meaning it does everywhere else on the site. */
 .dot {
   width: 6px;
   height: 6px;

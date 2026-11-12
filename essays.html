@@ -43,6 +43,7 @@ title: Essays
       "url": {{ essay.url | relative_url | jsonify }},
       "date": {{ essay.date | date: "%Y-%m-%d" | jsonify }},
       "tags": {{ essay.tags | jsonify }},
+      "summary": {{ essay.summary | strip_html | truncatewords: 26 | jsonify }},
       "words": {{ essay.content | strip_html | number_of_words }},
       "pinned": {{ essay.pinned | default: false | jsonify }},
       "read_time": {{ essay.read_time | default: 0 | jsonify }}

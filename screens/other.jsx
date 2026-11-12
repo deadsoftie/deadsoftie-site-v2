@@ -16,7 +16,7 @@ const ProjectsScreen = () => {
       year: "2025",
       status: "active",
       blurb:
-        "My personal index — eight years of reading highlights, embedded once, queried daily. Keyboard-first. Markdown out.",
+        "My personal index: eight years of reading highlights, embedded once, queried daily. Keyboard-first. Markdown out.",
       stack: ["sqlite", "ggml", "go"],
       stars: "418",
       url: "github.com/halder/deadnotes",
@@ -422,7 +422,7 @@ const BookshelfScreen = () => {
               >
                 {b.rating
                   ? "★".repeat(b.rating) + "☆".repeat(5 - b.rating)
-                  : "—"}
+                  : "-"}
               </div>
               <div
                 className="mono"

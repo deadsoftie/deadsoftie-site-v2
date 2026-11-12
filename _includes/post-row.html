@@ -6,13 +6,14 @@
 
 <a href="{{ post.url | relative_url }}" class="post-row">
   <span class="row-top">
-    {% if post.pinned %}<span class="pin-tag">pinned</span>{% endif %}
+    {% if post.pinned %}<span class="pin-tag">★</span>{% endif %}
     <span class="post-title">{{ post.title }}</span>
   </span>
   <span class="row-meta">
-    <span>{{ post.date | date: "%d %b %Y" }}</span>
+    <span>{{ post.date | date: "%Y.%m.%d" }}</span>
     <span>·</span>
     <span>{% if post.read_time %}{{ post.read_time }}{% else %}{{ minutes }}{% endif %} min</span>
-    {% if post.tags.size > 0 %}<span>·</span><span>{{ tags_text | strip }}</span>{% endif %}
+    {% if post.tags.size > 0 %}<span>·</span><span class="row-tags">{{ tags_text | strip }}</span>{% endif %}
   </span>
+  {% if post.summary %}<p class="row-desc">{{ post.summary | strip_html | strip_newlines | truncatewords: 26 }}</p>{% endif %}
 </a>

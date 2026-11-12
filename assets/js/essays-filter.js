@@ -1,4 +1,4 @@
-// Client-side tag filter for /essays. No search box, no sort — the
+// Client-side tag filter for /essays. No search box, no sort; the
 // Modernist redesign dropped both. Supports a preselected tag via
 // ?tag=<name> so links like a project card can deep-link into a filtered
 // view (see /projects "porting notes →").
@@ -10,11 +10,13 @@
   var tagBtns = document.querySelectorAll("[data-tag]");
   var activeTag = "all";
 
-  var months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-
   function fmtDate(iso) {
-    return iso.replace(/(\d{4})-(\d{2})-(\d{2})/, function (_, y, m, d) {
-      return parseInt(d, 10) + " " + months[parseInt(m, 10) - 1] + " " + y;
+    return iso.replace(/-/g, ".");
+  }
+
+  function escapeHtml(s) {
+    return (s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
 
@@ -33,13 +35,15 @@
       .map(function (e) {
         var mins = e.read_time || Math.ceil(e.words / 220) || 1;
         var tagsText = (e.tags || []).map(function (t) { return "#" + t; }).join(" ");
-        var pin = e.pinned ? '<span class="pin-tag">pinned</span>' : "";
+        var pin = e.pinned ? '<span class="pin-tag">★</span>' : "";
+        var desc = e.summary ? '<p class="row-desc">' + escapeHtml(e.summary) + "</p>" : "";
         return (
           '<a href="' + e.url + '" class="post-row">' +
-          '<span class="row-top">' + pin + '<span class="post-title">' + e.title + "</span></span>" +
+          '<span class="row-top">' + pin + '<span class="post-title">' + escapeHtml(e.title) + "</span></span>" +
           '<span class="row-meta"><span>' + fmtDate(e.date) + "</span><span>·</span><span>" + mins + " min</span>" +
-          (tagsText ? "<span>·</span><span>" + tagsText + "</span>" : "") +
-          "</span></a>"
+          (tagsText ? "<span>·</span><span class=\"row-tags\">" + tagsText + "</span>" : "") +
+          "</span>" + desc +
+          "</a>"
         );
       })
       .join("");

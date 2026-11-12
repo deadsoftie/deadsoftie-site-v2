@@ -1,36 +1,68 @@
-/* deadsoftie — design tokens (Modernist palette) */
+/* deadsoftie: design tokens (Gruvbox) */
 
 :root {
-  /* surfaces */
-  --bg: #f3f2f2;
-  --bg-elev: #eae9e9;
-  --bg-deep: #e5e3e3;
+  /* surfaces, gruvbox light: bg0 / bg1 / bg2 */
+  --bg: #fbf1c7;
+  --bg-elev: #ebdbb2;
+  --bg-deep: #d5c4a1;
 
-  /* text */
-  --fg: #201e1d;
-  --fg-dim: #444141;
-  --muted: #605d5d;
-  --muted-2: #7d7979;
+  /* text, gruvbox light: fg1 / fg2 / bg4 / neutral gray */
+  --fg: #3c3836;
+  --fg-dim: #504945;
+  --muted: #7c6f64;
+  --muted-2: #928374;
 
-  /* lines */
-  --rule: color-mix(in srgb, #201e1d 40%, transparent);
-  --rule-soft: color-mix(in srgb, #201e1d 22%, transparent);
+  /* lines, gruvbox light: bg3 (stronger) / bg2 (softer) */
+  --rule: #bdae93;
+  --rule-soft: #d5c4a1;
 
-  /* accents — Modernist palette (mono scheme: one red carries both roles) */
-  --accent: #ec3013;
-  --accent-dim: #ae1800;
-  --accent-glow: color-mix(in srgb, #ec3013 12%, transparent);
-  --accent-2: #e15b47;
-  --accent-2-glow: color-mix(in srgb, #e15b47 12%, transparent);
+  /* accents: gruvbox neutrals, faded variants for light backgrounds */
+  --accent: #af3a03; /* faded orange: links, hover, focus */
+  --accent-dim: color-mix(in srgb, var(--accent) 75%, black);
+  --accent-glow: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-2: #9d0006; /* faded red: secondary CTA / status emphasis */
+  --accent-2-glow: color-mix(in srgb, var(--accent-2) 12%, transparent);
 
-  /* semantic */
-  --ok: #3a7d3a;
+  /* green marks "active / current" everywhere: status dots, live tags, you-are-here nav */
+  --green: #79740e;
+  --ok: var(--green);
 
-  /* type stacks — Archivo everywhere in the UI; a real monospace is kept
-     only for code (see .prose code/pre in _prose.scss), never referenced
-     as --mono so nothing else can accidentally pick it up. */
-  --serif: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono-code: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* visited links / secondary structural color */
+  --purple: #8f3f71;
+  --blue: #076678;
+
+  /* type stacks, one system serif carries the entire site: headings,
+     body copy, nav, dates, tags, labels. JetBrains Mono (the one loaded
+     webfont) is reserved for actual code, where monospace is expected. */
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --sans: var(--serif);
+  --mono: var(--serif);
+  --mono-code: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* surfaces, gruvbox dark: bg0 / bg1 / bg2 */
+    --bg: #282828;
+    --bg-elev: #3c3836;
+    --bg-deep: #504945;
+
+    /* text, gruvbox dark: fg1 / fg2 / fg4 / neutral gray */
+    --fg: #ebdbb2;
+    --fg-dim: #d5c4a1;
+    --muted: #a89984;
+    --muted-2: #928374;
+
+    /* lines, gruvbox dark: bg3 (stronger) / bg2 (softer) */
+    --rule: #665c54;
+    --rule-soft: #504945;
+
+    /* accents: gruvbox neutrals, bright variants for dark backgrounds */
+    --accent: #fe8019; /* bright orange */
+    --accent-2: #fb4934; /* bright red */
+
+    --green: #b8bb26;
+    --purple: #d3869b;
+    --blue: #83a598;
+  }
 }

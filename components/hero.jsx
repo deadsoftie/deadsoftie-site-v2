@@ -1,4 +1,4 @@
-// Animated hero — particle decay of the word "deadsoftie"
+// Animated hero: particle decay of the word "deadsoftie"
 const Hero = () => {
   const canvasRef = React.useRef(null);
   const [now, setNow] = React.useState(new Date());
@@ -114,7 +114,7 @@ const Hero = () => {
 
         const dist = Math.hypot(p.x - p.ox, p.y - p.oy);
         const heat = Math.min(1, dist / 30);
-        // pick accent based on origin x — left half blue, right half red
+        // pick accent based on origin x: left half blue, right half red
         const acc = p.ox < midX ? cAccent : cAccent2;
         const cr = Math.round(acc[0] * heat + cFg[0] * (1 - heat));
         const cg = Math.round(acc[1] * heat + cFg[1] * (1 - heat));

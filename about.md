@@ -35,7 +35,7 @@ Email is the best place to find me.
 
 ## Colophon
 
-Built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages. Typeset in Archivo, with JetBrains Mono for code. Written in plaintext Markdown.
+Built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages. Set in the system serif, with JetBrains Mono for code. Colored with [Gruvbox](https://github.com/morhetz/gruvbox). Written in plaintext Markdown.
 
 </div>
 
@@ -47,7 +47,7 @@ Built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages. Typeset i
   <div style="font-size: 12px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.1em;">elsewhere</div>
   <div style="display: grid; gap: 10px; font-size: 14px;">
     <a href="https://github.com/deadsoftie" target="_blank" rel="noopener" style="color: var(--fg-dim);">github.com/deadsoftie →</a>
-    <a href="mailto:rahulnair1229@gmail.com" style="color: var(--fg-dim);">email →</a>
+    <span style="color: var(--fg-dim);">rahulnair1229 (at) gmail (dot) com</span>
   </div>
 </aside>
 
