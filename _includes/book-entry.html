@@ -1,0 +1,6 @@
+{% assign book = include.book %}
+<li>
+  {% if book.url %}<a href="{{ book.url }}" target="_blank" rel="noopener"><i>{{ book.title }}</i></a>{% else %}<i>{{ book.title }}</i>{% endif %}, {{ book.author }}{% if book.year %} ({{ book.year }}){% endif %}.
+  {% if book.status == 'finished' and book.finished %}<span class="entry-meta">(finished {{ book.finished | date: "%b %Y" }})</span>{% elsif book.status == 'abandoned' %}<span class="entry-meta">(abandoned)</span>{% endif %}
+  {% if book.note %}<br><span class="entry-desc">{{ book.note | strip_newlines }}</span>{% endif %}
+</li>

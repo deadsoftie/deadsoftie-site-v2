@@ -1,0 +1,25 @@
+# Links on /bookshelf, shown below the books, one heading per section in
+# this order. Sections with no links are hidden, so it's fine to leave some
+# empty. Every field except title and url is optional:
+#
+#   - title: "A Trip Through the Graphics Pipeline"
+#     url: https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/
+#     author: "Fabian Giesen"
+#     year: 2011
+#     note: "Still the best explanation of what a GPU actually does."
+
+- section: Articles
+  id: articles
+  links: []
+
+- section: Papers
+  id: papers
+  links: []
+
+- section: Talks & videos
+  id: talks
+  links: []
+
+- section: Elsewhere on the web
+  id: elsewhere
+  links: []

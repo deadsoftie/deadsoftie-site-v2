@@ -22,7 +22,7 @@ This site is a public notebook. I write about what I'm building, what I'm readin
 
 **[Projects](/projects)** are things I've built. Mostly tools and research code.
 
-**[Bookshelf](/bookshelf)** is what I'm reading or have read, with brief notes.
+**[Bookshelf](/bookshelf)** is what I'm reading or have read, plus articles, papers and other links worth keeping.
 
 ## How to reach me
 

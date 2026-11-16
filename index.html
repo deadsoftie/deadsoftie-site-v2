@@ -25,8 +25,8 @@ title: deadsoftie
   <h2>About</h2>
   <p>
     I research light transport and materials for neural rendering, and build a custom C++ engine
-    on the side. This site is a public notebook: essays, devlogs, and whatever I'm reading,
-    roughly in the order they happen.
+    on the side. This site is a public notebook: essays, devlogs, and
+    <a href="{{ '/bookshelf' | relative_url }}">whatever I'm reading</a>, roughly in the order they happen.
   </p>
   <p>
     <b>Interests:</b> neural rendering, light transport, physically based materials, game engines.
@@ -53,6 +53,9 @@ title: deadsoftie
     <li><b>Reading:</b> {{ site.data.now.reading | join: "; " }}</li>
     <li><b>Location:</b> {{ site.data.now.location }}</li>
   </ul>
-  <p class="more-link">More on the <a href="{{ '/now' | relative_url }}">/now</a> page.</p>
+  <p class="more-link">
+    More on the <a href="{{ '/now' | relative_url }}">/now</a> page. Books, articles and other links I keep
+    coming back to are on the <a href="{{ '/bookshelf' | relative_url }}">bookshelf</a>.
+  </p>
   {% endif %}
 </div>

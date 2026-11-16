@@ -5,24 +5,53 @@ title: Bookshelf
 
 <div class="container">
   <h1>Bookshelf</h1>
-  <p>Books I'm reading, have read, or abandoned with opinions.</p>
+  <p>
+    What I'm reading right now, books I've finished (or abandoned with opinions), and articles,
+    papers and other links I keep coming back to.
+  </p>
 
   {% assign reading = site.books | where: "status", "reading" %}
   {% assign finished = site.books | where: "status", "finished" | sort: "finished" | reverse %}
   {% assign abandoned = site.books | where: "status", "abandoned" %}
-  {% assign shelf = reading | concat: finished | concat: abandoned %}
+  {% assign past_books = finished | concat: abandoned %}
+  {% assign link_sections = site.data.links | where_exp: "s", "s.links.size > 0" %}
 
-  {% if shelf.size > 0 %}
+  <!-- Contents: only lists sections that have something in them -->
+  <p class="small">
+    <b>Contents:</b>
+    {% assign toc_first = true %}
+    {% if reading.size > 0 %}<a href="#reading">Currently reading</a>{% assign toc_first = false %}{% endif %}
+    {% if past_books.size > 0 %}{% unless toc_first %} | {% endunless %}<a href="#books">Books</a>{% assign toc_first = false %}{% endif %}
+    {% for s in link_sections %}{% unless toc_first %} | {% endunless %}<a href="#{{ s.id }}">{{ s.section }}</a>{% assign toc_first = false %}{% endfor %}
+  </p>
+
+  {% if reading.size > 0 %}
+  <h2 id="reading">Currently reading</h2>
   <ul class="plain-list">
-    {% for book in shelf %}
+    {% for book in reading %}{% include book-entry.html book=book %}{% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if past_books.size > 0 %}
+  <h2 id="books">Books</h2>
+  <ul class="plain-list">
+    {% for book in past_books %}{% include book-entry.html book=book %}{% endfor %}
+  </ul>
+  {% endif %}
+
+  {% for s in link_sections %}
+  <h2 id="{{ s.id }}">{{ s.section }}</h2>
+  <ul class="plain-list">
+    {% for link in s.links %}
     <li>
-      <i>{{ book.title }}</i>, {{ book.author }}.
-      <span class="entry-meta">({% if book.status == 'reading' %}<b style="color: var(--green)">currently reading</b>{% else %}{{ book.status }}{% endif %}{% if book.status == 'finished' and book.finished %}, {{ book.finished | date: "%b %Y" }}{% endif %})</span>
-      {% if book.note %}<br><span class="entry-desc">"{{ book.note | truncatewords: 20 }}"</span>{% endif %}
+      <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.title }}</a>{% if link.author %}, {{ link.author }}{% endif %}{% if link.year %} ({{ link.year }}){% endif %}.
+      {% if link.note %}<br><span class="entry-desc">{{ link.note }}</span>{% endif %}
     </li>
     {% endfor %}
   </ul>
-  {% else %}
+  {% endfor %}
+
+  {% if reading.size == 0 and past_books.size == 0 and link_sections.size == 0 %}
   <p class="muted">Nothing on the shelf yet.</p>
   {% endif %}
 </div>
