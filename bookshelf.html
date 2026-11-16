@@ -3,34 +3,26 @@ layout: default
 title: Bookshelf
 ---
 
-<div class="container" style="padding-top: 56px; padding-bottom: 80px">
-  <div class="eyebrow" style="margin-bottom: 8px">bookshelf</div>
-  <h1 class="h-display" style="font-size: 38px; margin: 0 0 14px">Bookshelf</h1>
-  <p style="max-width: 60ch; font-size: 15px; line-height: 1.6; color: var(--fg-dim); margin: 0 0 36px">
-    Books I'm reading, have read, or abandoned with opinions.
-  </p>
+<div class="container">
+  <h1>Bookshelf</h1>
+  <p>Books I'm reading, have read, or abandoned with opinions.</p>
 
   {% assign reading = site.books | where: "status", "reading" %}
   {% assign finished = site.books | where: "status", "finished" | sort: "finished" | reverse %}
   {% assign abandoned = site.books | where: "status", "abandoned" %}
   {% assign shelf = reading | concat: finished | concat: abandoned %}
 
-  <div>
+  {% if shelf.size > 0 %}
+  <ul class="plain-list">
     {% for book in shelf %}
-    <div class="post-row" style="cursor: default">
-      <span class="row-top">
-        <span class="post-title">{{ book.title }}</span>
-      </span>
-      <span class="row-meta">
-        <span>{{ book.author }}</span>
-        <span>·</span>
-        <span class="tag{% if book.status == 'reading' %} is-active{% endif %}">{{ book.status }}</span>
-        {% if book.status == 'finished' and book.finished %}<span>·</span><span>{{ book.finished | date: "%b %Y" }}</span>{% endif %}
-        {% if book.note %}<span>·</span><span>"{{ book.note | truncatewords: 20 }}"</span>{% endif %}
-      </span>
-    </div>
-    {% else %}
-    <p style="color: var(--muted); font-size: 14px">Nothing on the shelf yet.</p>
+    <li>
+      <i>{{ book.title }}</i>, {{ book.author }}.
+      <span class="entry-meta">({% if book.status == 'reading' %}<b style="color: var(--green)">currently reading</b>{% else %}{{ book.status }}{% endif %}{% if book.status == 'finished' and book.finished %}, {{ book.finished | date: "%b %Y" }}{% endif %})</span>
+      {% if book.note %}<br><span class="entry-desc">"{{ book.note | truncatewords: 20 }}"</span>{% endif %}
+    </li>
     {% endfor %}
-  </div>
+  </ul>
+  {% else %}
+  <p class="muted">Nothing on the shelf yet.</p>
+  {% endif %}
 </div>

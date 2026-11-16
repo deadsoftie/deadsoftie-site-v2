@@ -1,6 +1,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+<!-- Theme: applied before first paint so there's no flash of the wrong colors -->
+<script>
+  try {
+    if (localStorage.getItem("theme") === "gruvbox") document.documentElement.dataset.theme = "gruvbox";
+  } catch (e) {}
+</script>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N79YF9ET2L"></script>
 <script>
@@ -11,14 +18,7 @@
   gtag('config', 'G-N79YF9ET2L');
 </script>
 
-<!-- Google Fonts: the whole site falls back to the system serif stack;
-     JetBrains Mono is the one webfont loaded, reserved for code -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
-  rel="stylesheet"
-/>
+<!-- No webfonts: Times for text, Courier for code, straight from the OS -->
 
 <!-- Styles -->
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />

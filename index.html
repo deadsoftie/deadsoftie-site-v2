@@ -3,52 +3,56 @@ layout: default
 title: deadsoftie
 ---
 
-<div class="container" style="padding-top: 44px; padding-bottom: 80px">
+<div class="container">
 
-  <h1 class="h-display" style="font-size: 25px; margin: 0 0 4px">Rahul Nair</h1>
-  <p style="font-size: 14.5px; color: var(--fg-dim); margin: 0 0 16px; max-width: 56ch">
-    grad student, DigiPen Institute of Technology <em style="color: var(--fg)">(neural rendering, light transport &amp; materials)</em>
-  </p>
-  <p style="font-size: 15px; line-height: 1.6; max-width: 58ch; margin: 0 0 14px; color: var(--fg-dim)">
+  <div class="bio">
+    <img src="{{ '/assets/ProfilePicture_v2_centered.jpeg' | relative_url }}" alt="Photo of Rahul Nair" width="150">
+    <div>
+      <h1>Rahul Nair</h1>
+      <p>
+        Graduate Student<br>
+        DigiPen Institute of Technology<br>
+        Redmond, WA
+      </p>
+      <p style="margin-top: 12px">
+        <b>Email:</b> rahulnair1229 (at) gmail (dot) com<br>
+        <b>GitHub:</b> <a href="https://github.com/deadsoftie" target="_blank" rel="noopener">deadsoftie</a><br>
+        <b>Feed:</b> <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </p>
+    </div>
+  </div>
+
+  <h2>About</h2>
+  <p>
     I research light transport and materials for neural rendering, and build a custom C++ engine
     on the side. This site is a public notebook: essays, devlogs, and whatever I'm reading,
     roughly in the order they happen.
   </p>
-
-  <p class="mono" style="font-size: 11px; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 40px">
-    research log · est. 2019 ·
-    <a href="{{ '/feed.xml' | relative_url }}" style="color: var(--muted)">rss</a> ·
-    <a href="https://github.com/deadsoftie" target="_blank" rel="noopener" style="color: var(--muted)">github</a> ·
-    <span style="color: var(--muted)">rahulnair1229 (at) gmail (dot) com</span>
-    {% assign latest_essay = site.essays | sort: "date" | last %}
-    {% if latest_essay %} · <a href="{{ latest_essay.url | relative_url }}" style="color: var(--accent)">latest essay →</a>{% endif %}
+  <p>
+    <b>Interests:</b> neural rendering, light transport, physically based materials, game engines.
   </p>
 
-  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin-bottom: 4px">
-    <div class="eyebrow">Essays</div>
-    <a href="{{ '/essays' | relative_url }}" class="mono" style="font-size: 11.5px; color: var(--muted)">all {{ site.essays.size }} →</a>
-  </div>
-  <div>
+  <h2>Recent Writing</h2>
+  <ul class="plain-list">
     {% assign recent = site.essays | sort: "date" | reverse %}
-    {% for essay in recent limit: 10 %}{% include post-row.html post=essay %}{% endfor %}
-  </div>
+    {% for essay in recent limit: 10 %}{% include post-row.html post=essay compact=true %}{% endfor %}
+  </ul>
+  <p class="more-link"><a href="{{ '/essays' | relative_url }}">All {{ site.essays.size }} essays</a></p>
 
-  <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 6px; margin-bottom: 4px; margin-top: 40px">
-    <div class="eyebrow">Projects</div>
-    <a href="{{ '/projects' | relative_url }}" class="mono" style="font-size: 11.5px; color: var(--muted)">all {{ site.projects.size }} →</a>
-  </div>
-  <div>
+  <h2>Projects</h2>
+  <ul class="pub-list">
     {% assign featured_projects = site.projects | sort: "order" %}
     {% for project in featured_projects limit: 4 %}
     {% include project-card.html project=project %}
     {% endfor %}
-  </div>
+  </ul>
 
   {% if site.data.now %}
-  <p class="mono" style="margin-top: 40px; font-size: 11px; color: var(--muted)">
-    <span style="color: var(--green)">●</span>
-    now reading {{ site.data.now.reading | first | remove: "." }} · {{ site.data.now.location | split: "." | first }}
-    · <a href="{{ '/now' | relative_url }}" style="color: var(--muted)">/now →</a>
-  </p>
+  <h2>Currently</h2>
+  <ul class="plain-list">
+    <li><b>Reading:</b> {{ site.data.now.reading | join: "; " }}</li>
+    <li><b>Location:</b> {{ site.data.now.location }}</li>
+  </ul>
+  <p class="more-link">More on the <a href="{{ '/now' | relative_url }}">/now</a> page.</p>
   {% endif %}
 </div>

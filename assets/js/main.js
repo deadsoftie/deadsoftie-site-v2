@@ -1,21 +1,26 @@
-// Mobile nav toggle
+// Theme switcher (footer): classic <-> gruvbox, remembered per browser
 (function () {
-  var toggle = document.getElementById("nav-toggle");
-  var drawer = document.getElementById("nav-drawer");
-  if (!toggle || !drawer) return;
+  var root = document.documentElement;
+  var btns = document.querySelectorAll("[data-theme-choice]");
 
-  toggle.addEventListener("click", function () {
-    var open = drawer.classList.toggle("is-open");
-    toggle.classList.toggle("is-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-  });
+  function apply(theme) {
+    if (theme === "gruvbox") root.dataset.theme = "gruvbox";
+    else delete root.dataset.theme;
+    btns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme));
+    });
+  }
 
-  document.addEventListener("click", function (e) {
-    if (!toggle.contains(e.target) && !drawer.contains(e.target)) {
-      drawer.classList.remove("is-open");
-      toggle.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-    }
+  apply(root.dataset.theme === "gruvbox" ? "gruvbox" : "classic");
+
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var theme = b.dataset.themeChoice;
+      apply(theme);
+      try {
+        localStorage.setItem("theme", theme);
+      } catch (e) {}
+    });
   });
 })();
 

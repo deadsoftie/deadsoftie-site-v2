@@ -2,62 +2,17 @@
 layout: default
 ---
 
-<article
-  class="container"
-  style="padding-top: 56px; max-width: 840px; padding-bottom: 80px"
->
-  <div style="margin-bottom: 24px">
-    <a
-      href="{{ '/projects' | relative_url }}"
-      class="mono"
-      style="font-size: 11px; color: var(--muted)"
-      >← projects</a
-    >
-  </div>
+<article class="container essay">
+  <h1 class="essay-title">{{ page.name }}</h1>
+  <p class="essay-byline">
+    {{ page.year }}{% if page.status %} &middot; {{ page.status }}{% endif %}{% if page.stack %} &middot; {{ page.stack | join: ", " }}{% endif %}
+    {% if page.github %}<br>Source: <a href="{{ page.github }}" target="_blank" rel="noopener">{{ page.github | remove: "https://" }}</a>{% endif %}
+  </p>
 
-  <div class="eyebrow" style="margin-bottom: 14px">
-    project · {{ page.year }}
-  </div>
-
-  <h1 class="h-display" style="font-size: 42px; margin: 0 0 12px">
-    {{ page.name }}
-  </h1>
-
-  <div
-    style="
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 24px;
-    "
-  >
-    <span class="status-dot {{ page.status }}"></span>
-    <span>{{ page.status }}</span>
-    {% if page.stars %}
-    <span style="color: var(--rule)">·</span>
-    <span>★ {{ page.stars }}</span>
-    {% endif %} {% if page.github %}
-    <span style="color: var(--rule)">·</span>
-    <a
-      href="{{ page.github }}"
-      target="_blank"
-      rel="noopener"
-      style="color: var(--accent)"
-      >{{ page.github | remove: "https://" }}</a
-    >
-    {% endif %}
-  </div>
-
-  {% if page.stack %}
-  <div style="display: flex; gap: 6px; margin-bottom: 28px; flex-wrap: wrap">
-    {% for s in page.stack %}
-    <span class="tag">{{ s }}</span>
-    {% endfor %}
-  </div>
-  {% endif %}
+  <hr>
 
   <div class="prose">{{ content }}</div>
+
+  <hr>
+  <p class="essay-pager"><a href="{{ '/projects' | relative_url }}">Back to all projects</a></p>
 </article>

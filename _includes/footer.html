@@ -1,8 +1,13 @@
 <footer class="foot">
-  <span>deadsoftie · maintained since 2019</span>
-  <div class="foot-links">
+  <hr>
+  <p>
+    Rahul Nair &middot; rahulnair1229 (at) gmail (dot) com &middot;
+    <a href="https://github.com/deadsoftie" target="_blank" rel="noopener">GitHub</a> &middot;
     <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-    <a href="https://github.com/deadsoftie" target="_blank" rel="noopener">GitHub</a>
-    <span>rahulnair1229 (at) gmail (dot) com</span>
-  </div>
+  </p>
+  <p class="theme-switch">
+    Theme: <button type="button" data-theme-choice="classic" aria-pressed="true">Classic</button> |
+    <button type="button" data-theme-choice="gruvbox" aria-pressed="false">Gruvbox</button>
+  </p>
+  <p>Maintained since 2019. Last updated {{ site.time | date: "%B %-d, %Y" }}.</p>
 </footer>

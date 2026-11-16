@@ -1,25 +1,21 @@
+{% assign nav_items = "Home|/,Essays|/essays,Projects|/projects,Bookshelf|/bookshelf,Now|/now,About|/about" | split: "," %}
 <header class="chrome">
-  <a href="{{ '/' | relative_url }}" class="brand"><span class="prompt">~/</span>deadsoftie<span class="cursor">_</span></a>
-
   <nav class="nav">
-    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active"{% endif %}>home</a><span class="nav-sep">·</span>
-    <a href="{{ '/essays' | relative_url }}"{% if page.url contains '/essays' %} class="active"{% endif %}>essays</a><span class="nav-sep">·</span>
-    <a href="{{ '/projects' | relative_url }}"{% if page.url contains '/projects' %} class="active"{% endif %}>projects</a><span class="nav-sep">·</span>
-    <a href="{{ '/bookshelf' | relative_url }}"{% if page.url == '/bookshelf/' or page.url == '/bookshelf' %} class="active"{% endif %}>bookshelf</a><span class="nav-sep">·</span>
-    <a href="{{ '/about' | relative_url }}"{% if page.url contains '/about' %} class="active"{% endif %}>about</a>
+    <span class="nav-bracket">[</span>
+    {% for item in nav_items %}
+      {% assign parts = item | split: "|" %}
+      {% assign label = parts[0] %}
+      {% assign href = parts[1] %}
+      {% if href == "/" %}
+        {% if page.url == "/" or page.url == "/index.html" %}{% assign is_current = true %}{% else %}{% assign is_current = false %}{% endif %}
+      {% else %}
+        {% assign href_slash = href | append: "/" %}
+        {% assign href_html = href | append: ".html" %}
+        {% if page.url == href or page.url == href_slash or page.url == href_html %}{% assign is_current = true %}{% else %}{% assign is_current = false %}{% endif %}
+      {% endif %}
+      {% if is_current %}<span class="current">{{ label }}</span>{% else %}<a href="{{ href | relative_url }}">{{ label }}</a>{% endif %}{% unless forloop.last %}<span class="nav-sep">|</span>{% endunless %}
+    {% endfor %}
+    <span class="nav-bracket">]</span>
   </nav>
-
-  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-    <span class="nav-toggle-bar"></span>
-    <span class="nav-toggle-bar"></span>
-    <span class="nav-toggle-bar"></span>
-  </button>
-
-  <nav class="nav-drawer" id="nav-drawer">
-    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active"{% endif %}>home</a>
-    <a href="{{ '/essays' | relative_url }}"{% if page.url contains '/essays' %} class="active"{% endif %}>essays</a>
-    <a href="{{ '/projects' | relative_url }}"{% if page.url contains '/projects' %} class="active"{% endif %}>projects</a>
-    <a href="{{ '/bookshelf' | relative_url }}"{% if page.url == '/bookshelf/' or page.url == '/bookshelf' %} class="active"{% endif %}>bookshelf</a>
-    <a href="{{ '/about' | relative_url }}"{% if page.url contains '/about' %} class="active"{% endif %}>about</a>
-  </nav>
+  <hr>
 </header>

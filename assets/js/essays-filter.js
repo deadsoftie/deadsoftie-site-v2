@@ -1,5 +1,5 @@
 // Client-side tag filter for /essays. No search box, no sort; the
-// Modernist redesign dropped both. Supports a preselected tag via
+// redesigns dropped both. Supports a preselected tag via
 // ?tag=<name> so links like a project card can deep-link into a filtered
 // view (see /projects "porting notes →").
 (function () {
@@ -9,10 +9,6 @@
   var listEl = document.getElementById("essays-list");
   var tagBtns = document.querySelectorAll("[data-tag]");
   var activeTag = "all";
-
-  function fmtDate(iso) {
-    return iso.replace(/-/g, ".");
-  }
 
   function escapeHtml(s) {
     return (s || "").replace(/[&<>"']/g, function (c) {
@@ -34,16 +30,16 @@
     listEl.innerHTML = data
       .map(function (e) {
         var mins = e.read_time || Math.ceil(e.words / 220) || 1;
-        var tagsText = (e.tags || []).map(function (t) { return "#" + t; }).join(" ");
-        var pin = e.pinned ? '<span class="pin-tag">★</span>' : "";
-        var desc = e.summary ? '<p class="row-desc">' + escapeHtml(e.summary) + "</p>" : "";
+        var tagsText = (e.tags || []).join(", ");
+        var pin = e.pinned ? ' <span class="pin-tag">[pinned]</span>' : "";
+        var desc = e.summary ? '<span class="entry-desc">' + escapeHtml(e.summary) + "</span><br>" : "";
         return (
-          '<a href="' + e.url + '" class="post-row">' +
-          '<span class="row-top">' + pin + '<span class="post-title">' + escapeHtml(e.title) + "</span></span>" +
-          '<span class="row-meta"><span>' + fmtDate(e.date) + "</span><span>·</span><span>" + mins + " min</span>" +
-          (tagsText ? "<span>·</span><span class=\"row-tags\">" + tagsText + "</span>" : "") +
-          "</span>" + desc +
-          "</a>"
+          '<li class="post-row">' +
+          '<a href="' + e.url + '" class="post-title">' + escapeHtml(e.title) + "</a>" + pin + "<br>" +
+          desc +
+          '<span class="entry-meta">' + escapeHtml(e.dateLong) + " &middot; " + mins + " min" +
+          (tagsText ? " &middot; filed under " + escapeHtml(tagsText) : "") +
+          "</span></li>"
         );
       })
       .join("");

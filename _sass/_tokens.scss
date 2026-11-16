@@ -1,68 +1,123 @@
-/* deadsoftie: design tokens (Gruvbox) */
+/* deadsoftie: design tokens
+   Two themes, picked from the footer switcher (stored in localStorage and
+   stamped on <html data-theme="..."> by the inline script in head.html):
+   - classic (default): white page, black Times, browser-default blue/purple links
+   - gruvbox: same layout in Gruvbox colors, light or dark following the OS */
 
 :root {
-  /* surfaces, gruvbox light: bg0 / bg1 / bg2 */
+  /* surfaces */
+  --bg: #ffffff;
+  --bg-elev: #f2f2f2;
+  --bg-deep: #f6f6f6;
+
+  /* text */
+  --fg: #000000;
+  --fg-dim: #222222;
+  --muted: #555555;
+  --muted-2: #777777;
+
+  /* lines */
+  --rule: #888888;
+  --rule-soft: #cccccc;
+
+  /* links: classic unvisited blue / visited purple / hover maroon */
+  --link: #0000ee;
+  --link-visited: #551a8b;
+  --link-hover: #990000;
+
+  --accent: var(--link);
+  --accent-dim: #00008b;
+  --accent-glow: #ffff99; /* text selection */
+  --accent-2: #990000; /* maroon: the departmental-crest color */
+  --accent-2-glow: #f3dede;
+
+  --green: #006400;
+  --ok: var(--green);
+
+  --purple: #551a8b;
+  --blue: #0000ee;
+
+  /* grey bevelled form buttons */
+  --btn-bg: #e4e4e4;
+  --btn-bg-hover: #ededed;
+  --btn-border: #d4d4d4;
+  --btn-fg: #000000;
+
+  /* type: Times everywhere, Courier for code */
+  --serif: "Times New Roman", Times, serif;
+  --sans: var(--serif);
+  --mono: var(--serif);
+  --mono-code: "Courier New", Courier, monospace;
+
+  color-scheme: light;
+}
+
+/* Gruvbox light */
+:root[data-theme="gruvbox"] {
   --bg: #fbf1c7;
   --bg-elev: #ebdbb2;
-  --bg-deep: #d5c4a1;
+  --bg-deep: #f2e5bc;
 
-  /* text, gruvbox light: fg1 / fg2 / bg4 / neutral gray */
   --fg: #3c3836;
   --fg-dim: #504945;
   --muted: #7c6f64;
   --muted-2: #928374;
 
-  /* lines, gruvbox light: bg3 (stronger) / bg2 (softer) */
-  --rule: #bdae93;
+  --rule: #a89984;
   --rule-soft: #d5c4a1;
 
-  /* accents: gruvbox neutrals, faded variants for light backgrounds */
-  --accent: #af3a03; /* faded orange: links, hover, focus */
-  --accent-dim: color-mix(in srgb, var(--accent) 75%, black);
-  --accent-glow: color-mix(in srgb, var(--accent) 12%, transparent);
-  --accent-2: #9d0006; /* faded red: secondary CTA / status emphasis */
-  --accent-2-glow: color-mix(in srgb, var(--accent-2) 12%, transparent);
+  --link: #076678;
+  --link-visited: #8f3f71;
+  --link-hover: #af3a03;
 
-  /* green marks "active / current" everywhere: status dots, live tags, you-are-here nav */
+  --accent-dim: #04424d;
+  --accent-glow: #d5c4a1;
+  --accent-2: #9d0006;
+  --accent-2-glow: #f2d5c4;
+
   --green: #79740e;
-  --ok: var(--green);
-
-  /* visited links / secondary structural color */
   --purple: #8f3f71;
   --blue: #076678;
 
-  /* type stacks, one system serif carries the entire site: headings,
-     body copy, nav, dates, tags, labels. JetBrains Mono (the one loaded
-     webfont) is reserved for actual code, where monospace is expected. */
-  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
-  --sans: var(--serif);
-  --mono: var(--serif);
-  --mono-code: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --btn-bg: #ebdbb2;
+  --btn-bg-hover: #f2e5bc;
+  --btn-border: #d5c4a1;
+  --btn-fg: #3c3836;
 }
 
+/* Gruvbox dark, when the OS asks for it */
 @media (prefers-color-scheme: dark) {
-  :root {
-    /* surfaces, gruvbox dark: bg0 / bg1 / bg2 */
+  :root[data-theme="gruvbox"] {
     --bg: #282828;
     --bg-elev: #3c3836;
-    --bg-deep: #504945;
+    --bg-deep: #32302f;
 
-    /* text, gruvbox dark: fg1 / fg2 / fg4 / neutral gray */
     --fg: #ebdbb2;
     --fg-dim: #d5c4a1;
     --muted: #a89984;
     --muted-2: #928374;
 
-    /* lines, gruvbox dark: bg3 (stronger) / bg2 (softer) */
-    --rule: #665c54;
+    --rule: #7c6f64;
     --rule-soft: #504945;
 
-    /* accents: gruvbox neutrals, bright variants for dark backgrounds */
-    --accent: #fe8019; /* bright orange */
-    --accent-2: #fb4934; /* bright red */
+    --link: #83a598;
+    --link-visited: #d3869b;
+    --link-hover: #fe8019;
+
+    --accent-dim: #458588;
+    --accent-glow: #504945;
+    --accent-2: #fb4934;
+    --accent-2-glow: #4a2a26;
 
     --green: #b8bb26;
     --purple: #d3869b;
     --blue: #83a598;
+
+    --btn-bg: #504945;
+    --btn-bg-hover: #665c54;
+    --btn-border: #665c54;
+    --btn-fg: #ebdbb2;
+
+    color-scheme: dark;
   }
 }

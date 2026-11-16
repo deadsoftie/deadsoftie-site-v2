@@ -3,15 +3,14 @@ layout: default
 title: Essays
 ---
 
-<div class="container" style="padding-top: 56px; padding-bottom: 80px">
-  <div class="eyebrow" style="margin-bottom: 8px">essays</div>
-  <h1 class="h-display" style="font-size: 38px; margin: 0 0 14px">{{ site.essays.size }} Essays</h1>
-  <p style="max-width: 60ch; font-size: 15px; line-height: 1.6; color: var(--fg-dim); margin: 0 0 32px">
+<div class="container">
+  <h1>Essays</h1>
+  <p>
     Long-form pieces. These get edited, sat with, and re-edited. If something here is wrong, it's wrong on
     purpose; if it's wrong by accident, please tell me.
   </p>
 
-  <!-- Tag filter bar -->
+  <!-- Tag filter -->
   {% assign all_tags = "" %}
   {% for essay in site.essays %}
     {% for tag in essay.tags %}
@@ -20,18 +19,15 @@ title: Essays
   {% endfor %}
   {% assign tag_list = all_tags | split: "," | uniq | sort %}
 
-  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 36px">
-    <button class="tag is-active" data-tag="all">all</button>
-    {% for tag in tag_list %}{% if tag != "" %}<button class="tag" data-tag="{{ tag }}">#{{ tag }}</button>{% endif %}{% endfor %}
-  </div>
+  <p class="small">
+    <b>Filter by topic:</b>
+    <button class="tag is-active" data-tag="all">all</button>{% for tag in tag_list %}{% if tag != "" %} | <button class="tag" data-tag="{{ tag }}">{{ tag }}</button>{% endif %}{% endfor %}
+  </p>
 
-  <!-- JS render() always replaces this on load; noscript fallback only -->
-  <div id="essays-list">
-    <noscript>
-      {% assign sorted = site.essays | sort: "date" | reverse %}
-      {% for essay in sorted %}{% include post-row.html post=essay %}{% endfor %}
-    </noscript>
-  </div>
+  <ul class="pub-list" id="essays-list">
+    {% assign sorted = site.essays | sort: "date" | reverse %}
+    {% for essay in sorted %}{% include post-row.html post=essay %}{% endfor %}
+  </ul>
 </div>
 
 <!-- Data for the tag-filter script -->
@@ -42,6 +38,7 @@ title: Essays
       "title": {{ essay.title | jsonify }},
       "url": {{ essay.url | relative_url | jsonify }},
       "date": {{ essay.date | date: "%Y-%m-%d" | jsonify }},
+      "dateLong": {{ essay.date | date: "%B %-d, %Y" | jsonify }},
       "tags": {{ essay.tags | jsonify }},
       "summary": {{ essay.summary | strip_html | truncatewords: 26 | jsonify }},
       "words": {{ essay.content | strip_html | number_of_words }},

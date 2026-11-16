@@ -1,19 +1,12 @@
 {% assign post = include.post %}
 {% assign words = post.content | strip_html | number_of_words %}
 {% assign minutes = words | divided_by: 220 | plus: 1 %}
-{% assign tags_text = "" %}
-{% for tag in post.tags %}{% assign tags_text = tags_text | append: "#" | append: tag | append: " " %}{% endfor %}
-
-<a href="{{ post.url | relative_url }}" class="post-row">
-  <span class="row-top">
-    {% if post.pinned %}<span class="pin-tag">★</span>{% endif %}
-    <span class="post-title">{{ post.title }}</span>
-  </span>
-  <span class="row-meta">
-    <span>{{ post.date | date: "%Y.%m.%d" }}</span>
-    <span>·</span>
-    <span>{% if post.read_time %}{{ post.read_time }}{% else %}{{ minutes }}{% endif %} min</span>
-    {% if post.tags.size > 0 %}<span>·</span><span class="row-tags">{{ tags_text | strip }}</span>{% endif %}
-  </span>
-  {% if post.summary %}<p class="row-desc">{{ post.summary | strip_html | strip_newlines | truncatewords: 26 }}</p>{% endif %}
-</a>
+{% if include.compact %}
+<li><span class="entry-date">[{{ post.date | date: "%Y.%m.%d" }}]</span> <a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.pinned %} <span class="pin-tag">*</span>{% endif %}</li>
+{% else %}
+<li class="post-row">
+  <a href="{{ post.url | relative_url }}" class="post-title">{{ post.title }}</a>{% if post.pinned %} <span class="pin-tag">[pinned]</span>{% endif %}<br>
+  {% if post.summary %}<span class="entry-desc">{{ post.summary | strip_html | strip_newlines | truncatewords: 26 }}</span><br>{% endif %}
+  <span class="entry-meta">{{ post.date | date: "%B %-d, %Y" }} &middot; {% if post.read_time %}{{ post.read_time }}{% else %}{{ minutes }}{% endif %} min{% if post.tags.size > 0 %} &middot; filed under {{ post.tags | join: ", " }}{% endif %}</span>
+</li>
+{% endif %}

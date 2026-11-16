@@ -94,11 +94,16 @@
 
 /* Steam CTA button: kept in Steam's own brand color; a Modernist
    monochrome red button here would misrepresent the storefront link. */
-.btn-steam {
+.btn.btn-steam {
   background: #1b2838;
   border-color: #1b2838;
   color: #c7d5e0;
   font-weight: 600;
+
+  /* .btn:visited would otherwise swap in the theme's button text color */
+  &:visited {
+    color: #c7d5e0;
+  }
 
   svg {
     flex-shrink: 0;

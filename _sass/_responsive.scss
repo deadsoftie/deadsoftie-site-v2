@@ -1,38 +1,28 @@
-/* Responsive breakpoints */
+/* Responsive: the layout is a single column already, so only the bio
+   block and a few landing-page headings need to adapt on phones. */
 
-@media (max-width: 860px) {
-  .chrome {
-    padding: 16px 20px;
+@media (max-width: 600px) {
+  .container,
+  .chrome,
+  .foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 
-    .nav {
-      display: none;
+  .bio {
+    flex-direction: column;
+    gap: 14px;
+
+    img {
+      width: 120px;
     }
-  }
-
-  .nav-toggle {
-    display: flex;
-  }
-
-  .container {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
-  .h-display {
-    font-size: 38px !important;
   }
 
   .about-grid {
     grid-template-columns: 1fr !important;
-
-    aside {
-      order: -1;
-    }
   }
-}
 
-@media (max-width: 600px) {
   .h-display {
-    font-size: 32px !important;
+    font-size: 30px !important;
   }
 }

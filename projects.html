@@ -3,14 +3,14 @@ layout: default
 title: Projects
 ---
 
-<div class="container" style="padding-top: 56px; padding-bottom: 80px">
-  <div class="eyebrow" style="margin-bottom: 8px">projects</div>
-  <h1 class="h-display" style="font-size: 38px; margin: 0 0 32px">Projects</h1>
+<div class="container">
+  <h1>Projects</h1>
+  <p>Things I've built: mostly tools, games and research code.</p>
 
   {% assign sorted_projects = site.projects | sort: "order" %}
-  <div>
+  <ul class="pub-list">
     {% for project in sorted_projects %}
     {% include project-card.html project=project %}
     {% endfor %}
-  </div>
+  </ul>
 </div>

@@ -3,13 +3,12 @@ layout: default
 title: About
 ---
 
-<div class="container" style="padding-top: 56px; padding-bottom: 80px;">
-  <div class="eyebrow" style="margin-bottom: 14px;">about</div>
-  <h1 class="h-display" style="font-size: 38px; margin: 0 0 36px;">About</h1>
+<div class="container">
+  <h1>About</h1>
 
-  <div class="about-grid" style="display: grid; grid-template-columns: 1fr 280px; gap: 60px; align-items: start;">
+  <img src="/assets/ProfilePicture_v2_centered.jpeg" alt="Photo of Rahul Nair" width="160" style="float: right; margin: 4px 0 12px 20px; border: 1px solid var(--rule);">
 
-    <div class="prose" markdown="1">
+  <div class="prose" markdown="1">
 
 ## Hi, I'm Rahul
 
@@ -25,31 +24,14 @@ This site is a public notebook. I write about what I'm building, what I'm readin
 
 **[Bookshelf](/bookshelf)** is what I'm reading or have read, with brief notes.
 
-## A note on AI
-
-Although AI has its advantages, it's pointless to have that on a blog meant to share my thoughts. All the words here are written by me, a human. There will be grammatical errors and typos, and I hope you kind people forgive me for it.
-
 ## How to reach me
 
-Email is the best place to find me.
+Email is the best place to find me: rahulnair1229 (at) gmail (dot) com.
 
 ## Colophon
 
-Built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages. Set in the system serif, with JetBrains Mono for code. Colored with [Gruvbox](https://github.com/morhetz/gruvbox). Written in plaintext Markdown.
+Built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages. Written in plaintext Markdown.
 
 </div>
 
-<aside>
-  <div style="width: 100%; aspect-ratio: 1; background: var(--bg-elev); border: 1px solid var(--rule-soft); margin-bottom: 24px; overflow: hidden;">
-    <img src="/assets/ProfilePicture_v2_centered.jpeg" alt="Rahul Nair" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-  </div>
-
-  <div style="font-size: 12px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.1em;">elsewhere</div>
-  <div style="display: grid; gap: 10px; font-size: 14px;">
-    <a href="https://github.com/deadsoftie" target="_blank" rel="noopener" style="color: var(--fg-dim);">github.com/deadsoftie →</a>
-    <span style="color: var(--fg-dim);">rahulnair1229 (at) gmail (dot) com</span>
-  </div>
-</aside>
-
-</div>
 </div>
