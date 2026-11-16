@@ -1,6 +1,7 @@
 # Bookmarks on /bookshelf: papers, articles, blog posts, videos, anything
 # worth keeping. Shown in this order, above "Currently reading". Every field
-# except title and url is optional:
+# except title and url is optional. A url starting with "/" is a page on this
+# site (e.g. bookmarks/gospel-of-tux.md) and opens in the same tab:
 #
 #   - title: "A Trip Through the Graphics Pipeline"
 #     url: https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/
@@ -13,3 +14,5 @@
   links:
     - title: "Coffeehouses and the Rise of Science"
       url: https://www.monirbounadi.com/Bounadi_JMP.pdf
+    - title: "The Gospel of Tux"
+      url: /bookshelf/gospel-of-tux/

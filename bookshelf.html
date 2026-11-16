@@ -37,7 +37,7 @@ title: Bookshelf
   <ul class="plain-list">
     {% for link in s.links %}
     <li>
-      <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.title }}</a>{% if link.author %}, {{ link.author }}{% endif %}{% if link.year %} ({{ link.year }}){% endif %}
+      {% assign first_char = link.url | slice: 0 %}{% if first_char == "/" %}<a href="{{ link.url | relative_url }}">{{ link.title }}</a>{% else %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.title }}</a>{% endif %}{% if link.author %}, {{ link.author }}{% endif %}{% if link.year %} ({{ link.year }}){% endif %}
       {% if link.note %}<br><span class="entry-desc">{{ link.note }}</span>{% endif %}
     </li>
     {% endfor %}
