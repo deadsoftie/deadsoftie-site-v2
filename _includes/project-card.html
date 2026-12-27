@@ -1,6 +1,8 @@
 {% assign project = include.project %}
 {% if project.name == "chief-of-the-valley" %}
   {% assign project_href = "/valley-chief" | relative_url %}
+{% elsif project.name == "spinward-siege" %}
+  {% assign project_href = "/spinward-siege" | relative_url %}
 {% elsif project.name == "quire" %}
   {% assign project_href = "/quire" | relative_url %}
 {% else %}

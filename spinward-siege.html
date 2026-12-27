@@ -1,0 +1,224 @@
+---
+layout: default
+title: Spinward Siege
+permalink: /spinward-siege/
+description: >
+  Build by day, defend by night. A free strategy game set on tiny planets, for iPhone and iPad.
+image: https://deadsoftie.com/assets/images/spinward-siege-banner.jpg
+app_store_url:
+---
+
+<!-- Hero -->
+<div class="valley-hero">
+  <div class="container" style="position: relative; z-index: 1; padding-top: 0; padding-bottom: 0;">
+    <div class="eyebrow" style="justify-content: center; margin-bottom: 20px;">
+      deadsoftie &middot; solo dev &middot; iPhone and iPad
+    </div>
+
+    <img class="siege-icon" src="{{ '/assets/images/spinward-siege-icon.png' | relative_url }}" alt="Spinward Siege icon" width="128" height="128">
+
+    <h1 class="siege-title">Spinward Siege</h1>
+
+    <div class="valley-status-badge">
+      <span class="dot" style="background: var(--accent-2); flex-shrink: 0;"></span>
+      {% if page.app_store_url %}Out now on iOS{% else %}Coming soon to iOS{% endif %}
+    </div>
+
+    <p class="valley-tagline">
+      Build by day. Defend by night. Raise your base on a tiny planet while the sun is up, then ride out and fight when the pods fall.
+    </p>
+
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      {% if page.app_store_url %}
+      <a href="{{ page.app_store_url }}" target="_blank" rel="noopener" class="btn" style="background: var(--accent-2); border-color: var(--accent-2); color: white; font-weight: 600;">
+        Get it on the App Store
+      </a>
+      {% endif %}
+      <a href="#support" class="btn">Support</a>
+      <a href="#privacy-policy" class="btn">Privacy Policy</a>
+    </div>
+
+    <img class="valley-banner"
+         src="{{ '/assets/images/spinward-siege-banner.jpg' | relative_url }}"
+         alt="A base on a tiny planet, half in daylight and half in night" width="1920" height="823">
+  </div>
+</div>
+
+<hr class="valley-section-rule">
+
+<!-- About -->
+<div class="container" style="padding-top: 72px; padding-bottom: 60px;">
+  <div class="eyebrow" style="margin-bottom: 16px;">about the game</div>
+  <div class="valley-about-grid">
+    <div class="prose">
+      <p>
+        Spinward Siege is a strategy game set on tiny planets. While the sun is up, you raise your base around the Core. When night falls, enemy pods drop from the sky, and you ride out to meet them.
+      </p>
+      <p>
+        Choose from 14 buildings and satellites, train soldiers to hold the line, and launch laser platforms to fight from orbit. Pick the Plasma Blade, the Rail Rifle or the Arc Cannon and lead the defense yourself.
+      </p>
+      <p>
+        The campaign has 20 missions across four star systems: green worlds, ringed planets, moons in the shadow of a gas giant, and frozen lakes. Earn stars and spend them on hero upgrades, play a quick Skirmish, or take on an Expedition across a chain of planets.
+      </p>
+    </div>
+
+    <aside class="valley-facts">
+      <div class="valley-fact">
+        <span class="fact-key">Status</span>
+        <span class="fact-val">{% if page.app_store_url %}Out now{% else %}Coming soon{% endif %}</span>
+      </div>
+      <div class="valley-fact">
+        <span class="fact-key">Price</span>
+        <span class="fact-val">Free</span>
+      </div>
+      <div class="valley-fact">
+        <span class="fact-key">Platforms</span>
+        <span class="fact-val">iPhone &middot; iPad</span>
+      </div>
+      <div class="valley-fact">
+        <span class="fact-key">Requires</span>
+        <span class="fact-val">iOS or iPadOS 15.0 or later</span>
+      </div>
+      <div class="valley-fact">
+        <span class="fact-key">Engine</span>
+        <span class="fact-val">Godot 4 + C#</span>
+      </div>
+      <div class="valley-fact">
+        <span class="fact-key">Genre</span>
+        <span class="fact-val">Base building strategy, action</span>
+      </div>
+      <div class="valley-fact">
+        <span class="fact-key">Developer</span>
+        <span class="fact-val">Rahul Nair (deadsoftie)</span>
+      </div>
+      <div class="valley-fact">
+        <span class="fact-key">Links</span>
+        <span class="fact-val"><a href="#support">Support</a> &middot; <a href="#privacy-policy">Privacy</a></span>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Screenshots -->
+<div class="container" style="padding-top: 0; padding-bottom: 64px;">
+  <div class="eyebrow" style="margin-bottom: 16px;">screenshots</div>
+
+  <div class="valley-carousel" id="siege-carousel">
+    <div class="valley-carousel-track" id="siege-carousel-track">
+      <img src="{{ '/assets/images/spinward-siege-screenshots/defend.jpg' | relative_url }}" alt="Turrets, walls and soldiers defending the base at night" width="1920" height="884">
+      <img src="{{ '/assets/images/spinward-siege-screenshots/build.jpg' | relative_url }}" alt="Building the base during the day" width="1920" height="884">
+      <img src="{{ '/assets/images/spinward-siege-screenshots/choose.jpg' | relative_url }}" alt="Choosing a hero weapon" width="1920" height="884">
+      <img src="{{ '/assets/images/spinward-siege-screenshots/fight.jpg' | relative_url }}" alt="Orbital laser platforms firing from space" width="1920" height="884">
+      <img src="{{ '/assets/images/spinward-siege-screenshots/hold.jpg' | relative_url }}" alt="Holding the line against a night attack" width="1920" height="884">
+      <img src="{{ '/assets/images/spinward-siege-screenshots/20-missions.jpg' | relative_url }}" alt="Campaign map with 20 missions across four star systems" width="1920" height="884">
+      <img src="{{ '/assets/images/spinward-siege-screenshots/every-world.jpg' | relative_url }}" alt="The different kinds of planets in the game" width="1920" height="884">
+    </div>
+    <button class="valley-carousel-btn valley-carousel-prev" aria-label="Previous screenshot">&#8249;</button>
+    <button class="valley-carousel-btn valley-carousel-next" aria-label="Next screenshot">&#8250;</button>
+    <div class="valley-carousel-dots" id="siege-carousel-dots">
+      <button class="active" aria-label="Slide 1"></button>
+      <button aria-label="Slide 2"></button>
+      <button aria-label="Slide 3"></button>
+      <button aria-label="Slide 4"></button>
+      <button aria-label="Slide 5"></button>
+      <button aria-label="Slide 6"></button>
+      <button aria-label="Slide 7"></button>
+    </div>
+  </div>
+</div>
+
+<hr class="valley-section-rule">
+
+<!-- Support -->
+<div class="container" style="padding-top: 72px; padding-bottom: 60px;" id="support">
+  <div class="eyebrow" style="margin-bottom: 16px;">help</div>
+  <h2 class="h-serif" style="font-size: 28px; margin: 0 0 32px;">Support</h2>
+  <div class="prose" style="max-width: 680px;">
+    <p>Found a bug, stuck on a mission, or have an idea? Email <b>rahulnair1229 (at) gmail (dot) com</b> with "Spinward Siege" in the subject. For bugs, please include your device, your iOS version and what happened just before.</p>
+
+    <h3>Can I leave in the middle of a battle?</h3>
+    <p>Yes. The game saves when you pause or leave. Tap Continue on the main menu to pick up where you left off.</p>
+
+    <h3>How do I see the tutorial again?</h3>
+    <p>Open Settings and tap Reset next to Replay tutorial.</p>
+
+    <h3>Can I change the touch controls?</h3>
+    <p>Yes. The Touch section in Settings changes button size and opacity, and has a left handed layout, auto attack and vibration.</p>
+
+    <h3>The game feels slow or my device gets warm</h3>
+    <p>In Settings, lower Quality or Render scale, or turn on Reduce effects.</p>
+
+    <h3>Will I lose my progress if I delete the game?</h3>
+    <p>Yes. Progress is stored on your device, so deleting the game deletes it too.</p>
+  </div>
+</div>
+
+<hr class="valley-section-rule">
+
+<!-- Privacy Policy -->
+<div class="container" style="padding-top: 72px; padding-bottom: 100px;" id="privacy-policy">
+  <div class="eyebrow" style="margin-bottom: 16px;">legal</div>
+  <h2 class="h-serif" style="font-size: 28px; margin: 0 0 32px;">Privacy Policy</h2>
+  <div class="prose" style="max-width: 680px;">
+    <p style="color: var(--muted); font-size: 13px; margin-bottom: 24px;">Last updated: December 27, 2026</p>
+
+    <p>Spinward Siege is developed and published by Rahul Nair (deadsoftie). This privacy policy covers the iPhone and iPad app.</p>
+
+    <h3>Data We Collect</h3>
+    <p>Spinward Siege does not collect, store, or transmit any personal information. The game runs entirely on your device and works offline. No account is required to play.</p>
+
+    <h3>Saved Games</h3>
+    <p>Your progress and settings are saved on your device and are never sent to us. If you back up your device, Apple may include them in that backup. Deleting the game deletes them from your device.</p>
+
+    <h3>Analytics &amp; Crash Reporting</h3>
+    <p>The game contains no analytics. If you have chosen to share diagnostics with app developers in your iOS settings, Apple may give us crash reports and usage statistics through App Store Connect. These do not identify you to us.</p>
+
+    <h3>Third-Party Services</h3>
+    <p>The game does not include any advertising networks, analytics SDKs, or social platforms. No data is sold or shared with third parties.</p>
+
+    <h3>Children's Privacy</h3>
+    <p>Spinward Siege does not knowingly collect any data from children under the age of 13, because it collects no personal data from anyone.</p>
+
+    <h3>Contacting Us</h3>
+    <p>If you email us for support, we use your address and message only to reply to you. For privacy questions, email rahulnair1229 (at) gmail (dot) com.</p>
+
+    <h3>Changes to This Policy</h3>
+    <p>If this policy changes materially, the updated version will be posted at this URL with a revised "last updated" date.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var track = document.getElementById('siege-carousel-track');
+  var dots = document.querySelectorAll('#siege-carousel-dots button');
+  var total = dots.length;
+  var current = 0;
+  var timer;
+
+  function go(n) {
+    current = (n + total) % total;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
+  }
+
+  dots.forEach(function (d, i) {
+    d.addEventListener('click', function () { stopAuto(); go(i); startAuto(); });
+  });
+
+  document.querySelector('.valley-carousel-prev').addEventListener('click', function () {
+    stopAuto(); go(current - 1); startAuto();
+  });
+  document.querySelector('.valley-carousel-next').addEventListener('click', function () {
+    stopAuto(); go(current + 1); startAuto();
+  });
+
+  var carousel = document.getElementById('siege-carousel');
+  carousel.addEventListener('mouseenter', stopAuto);
+  carousel.addEventListener('mouseleave', startAuto);
+
+  function startAuto() { timer = setInterval(function () { go(current + 1); }, 4000); }
+  function stopAuto() { clearInterval(timer); }
+
+  startAuto();
+}());
+</script>

@@ -124,6 +124,27 @@
   margin: 0 auto 18px;
 }
 
+/* Spinward Siege reuses this page's styles; it has an icon and text title instead of a logo image */
+.siege-icon {
+  width: 128px;
+  height: 128px;
+  display: block;
+  margin: 0 auto 18px;
+  border-radius: 22.5%;
+}
+
+.siege-title {
+  font-size: clamp(38px, 7vw, 56px);
+  line-height: 1.05;
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+.valley-banner,
+.valley-carousel-track img {
+  height: auto;
+}
+
 /* Screenshot carousel */
 .valley-carousel {
   position: relative;

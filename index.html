@@ -42,7 +42,7 @@ title: deadsoftie
   <h2>Projects</h2>
   <ul class="pub-list">
     {% assign featured_projects = site.projects | sort: "order" %}
-    {% for project in featured_projects limit: 4 %}
+    {% for project in featured_projects limit: 5 %}
     {% include project-card.html project=project %}
     {% endfor %}
   </ul>
