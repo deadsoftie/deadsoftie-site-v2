@@ -5,7 +5,9 @@ permalink: /spinward-siege/
 description: >
   Build by day, defend by night. A free strategy game set on tiny planets, for iPhone and iPad.
 image: https://deadsoftie.com/assets/images/spinward-siege-banner.jpg
-app_store_url:
+app_store_url: https://apps.apple.com/us/app/spinward-siege/id6851327713
+trailer_url: https://youtu.be/rlu90elAE08
+itch_url: https://deadsoftie.itch.io/spinward-siege
 ---
 
 <!-- Hero -->
@@ -34,6 +36,7 @@ app_store_url:
         Get it on the App Store
       </a>
       {% endif %}
+      <a href="{{ page.trailer_url }}" target="_blank" rel="noopener" class="btn">Watch trailer</a>
       <a href="#support" class="btn">Support</a>
       <a href="#privacy-policy" class="btn">Privacy Policy</a>
     </div>
@@ -80,6 +83,10 @@ app_store_url:
         <span class="fact-val">iOS or iPadOS 15.0 or later</span>
       </div>
       <div class="valley-fact">
+        <span class="fact-key">Languages</span>
+        <span class="fact-val">English, German, French, Spanish, Japanese, Korean, Simplified Chinese</span>
+      </div>
+      <div class="valley-fact">
         <span class="fact-key">Engine</span>
         <span class="fact-val">Godot 4 + C#</span>
       </div>
@@ -93,7 +100,7 @@ app_store_url:
       </div>
       <div class="valley-fact">
         <span class="fact-key">Links</span>
-        <span class="fact-val"><a href="#support">Support</a> &middot; <a href="#privacy-policy">Privacy</a></span>
+        <span class="fact-val"><a href="{{ page.app_store_url }}" target="_blank" rel="noopener">App Store</a> &middot; <a href="{{ page.itch_url }}" target="_blank" rel="noopener">itch.io</a> &middot; <a href="#support">Support</a> &middot; <a href="#privacy-policy">Privacy</a></span>
       </div>
     </aside>
   </div>
